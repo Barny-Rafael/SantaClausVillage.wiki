@@ -1,14 +1,12 @@
-# Singleton
-
-## Description
+# Description
 
 Le Singleton est un design pattern de création. Il sert à s'assurer qu'une classe n'a qu'une seule instance, et à donner un point d'accès unique à cette instance.
 
-## Utilisation dans le projet
+# Utilisation dans le projet
 
 On l'utilise pour la classe `SantaClaus`. Il n'y a qu'un Père Noël dans le village, donc il ne doit pas être possible d'en créer plusieurs.
 
-## Implémentation
+# Implémentation
 
 ```java
 public class SantaClaus {
@@ -37,6 +35,6 @@ Pour récupérer le Père Noël depuis n'importe quelle classe :
 SantaClaus santa = SantaClaus.getInstance();
 ```
 
-## Limites
+# Limites
 
 Le Singleton se comporte un peu comme une variable globale, ce qui peut rendre le code plus difficile à tester. Notre version n'est pas non plus thread-safe, mais le projet n'utilise pas de threads donc ça ne pose pas de problème ici.
