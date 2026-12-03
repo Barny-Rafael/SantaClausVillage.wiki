@@ -52,3 +52,72 @@ Imaginez que vous devez vous rendre à l’aéroport. Vous pouvez prendre le bus
 
 #  Pseudo-code
 Dans cet exemple, le contexte utilise plusieurs **Stratégies** pour lancer diverses opérations arithmétiques.
+
+```
+// L’interface stratégie déclare les traitements communs à
+// toutes les versions supportées de l’algorithme. Le contexte
+// utilise cette interface pour appeler l’algorithme défini par
+// les stratégies concrètes.
+interface Strategy is
+    method execute(a, b)
+
+// Les stratégies concrètes implémentent l’interface de base
+// Stratégie et hébergent l’algorithme. L’interface les rend
+// interchangeables dans le contexte.
+class ConcreteStrategyAdd implements Strategy is
+    method execute(a, b) is
+        return a + b
+
+class ConcreteStrategySubtract implements Strategy is
+    method execute(a, b) is
+        return a - b
+
+class ConcreteStrategyMultiply implements Strategy is
+    method execute(a, b) is
+        return a * b
+
+// Le contexte définit l’interface dont les clients ont besoin.
+class Context is
+    // Le contexte maintient une référence à l’un des objets
+    // Stratégie. Le contexte ne connait pas la classe concrète
+    // de la stratégie. Il doit manipuler toutes les stratégies
+    // via l’interface stratégie.
+    private strategy: Strategy
+
+    // En général, le contexte accepte une stratégie en
+    // paramètre du constructeur et fournit un setter pour
+    // permettre de changer de stratégie lors de l’exécution.
+    method setStrategy(Strategy strategy) is
+        this.strategy = strategy
+
+    // Le contexte délègue certaines tâches à l’objet stratégie,
+    // plutôt que d’implémenter plusieurs versions de
+    // l’algorithme.
+    method executeStrategy(int a, int b) is
+        return strategy.execute(a, b)
+
+
+// Le code client choisit une stratégie concrète et la passe au
+// contexte. Le client doit connaitre les différences entre les
+// stratégies afin de faire le bon choix.
+class ExampleApplication is
+    method main() is
+        Create context object.
+
+        Read first number.
+        Read last number.
+        Read the desired action from user input.
+
+        if (action == addition) then
+            context.setStrategy(new ConcreteStrategyAdd())
+
+        if (action == subtraction) then
+            context.setStrategy(new ConcreteStrategySubtract())
+
+        if (action == multiplication) then
+            context.setStrategy(new ConcreteStrategyMultiply())
+
+        result = context.executeStrategy(First number, Second number)
+
+        Print result.
+```
